@@ -18,7 +18,7 @@ The nonlinear network contains sequential furfural formation, first-order furfur
 | 0.176 | 0.596736 | -1.344407 | 11 |
 | 0.340 | 0.555396 | -1.354615 | 10 |
 
-For independently optimized PFR and finite-stage furfural yields, define
+For independently optimized PFR and finite-stage furfural yields,
 
 \[
 \epsilon_N=\frac{Y_{\mathrm{PFR}}^*-Y_N^*}{Y_{\mathrm{PFR}}^*}
@@ -45,14 +45,16 @@ At 0.0769 mol/L inlet xylose, perturb only the `I + F` cross-degradation coeffic
 | 1.00 | 0.5577 | 11 |
 | 1.30 | 0.5764 | 11 |
 
-A continuous change in Φ changes the required integer stage number in one direction, while the other parameter change leaves the design unchanged. The exact 10-stage feasibility boundary occurs at **0.94470637 ×** the baseline cross-degradation coefficient.
-
-For a separate first-order benchmark, the repository includes a controlled scan of Damköhler-number uncertainty. It illustrates how a broad kinetic range may preserve the stage decision while a smaller range spanning an integer-stage boundary changes it.
+The exact 10-stage feasibility boundary occurs at **0.94470637 ×** the baseline cross-degradation coefficient. A separate first-order benchmark illustrates how a broad kinetic range may preserve the stage decision while a smaller range spanning an integer-stage boundary changes it.
 
 ```bash
 python examples/decision_sensitivity.py
 python examples/stage_uncertainty.py
 ```
+
+## Preprint V3 benchmarks (v0.6.0)
+
+Run `python examples/preprint_v3.py` to reproduce the consecutive and benzyl-alcohol benchmarks, the reduced Williamson objective-specific staging comparison, and the nonlinear xylose reaction-wise coefficients. `reaction_contributions` splits the leading objective correction into four reaction Jacobian contributions and separates the bimolecular contribution before and after its PFR rate maximum. The contributions are propagated to the optimized PFR outlet. The reduced Williamson model compares objectives at fixed Da, rather than independently optimized residence times. `XyloseModel.from_arrhenius(433.15, 0.10)` recalculates the effective rate constants from SI Table S8. The exact finite-stage calculation remains the design criterion.
 
 ## Installation
 
@@ -66,8 +68,9 @@ python -m pytest -q
 ## Available models and methods
 
 - **Single power-law reactions:** PFR and finite-CSTR conversion, including zero-order depletion and fractional reaction orders.
-- **First-order consecutive reactions:** analytical PFR and exact finite-CSTR solutions for `A -> B -> C`, optimized intermediate yield, and stage requirements.
-- **Nonlinear xylose dehydration:** optimized PFR/CSTR furfural yield, Φ, Ψ, exact integer stage counts, and kinetic sensitivity.
+- **First-order consecutive reactions:** analytical PFR and exact finite-CSTR solutions for `A -> B -> C`, optimized intermediate yield, reciprocal symmetry, Φ, Ψ, and stage requirements.
+- **Reduced Williamson primary reaction network:** fixed-Da conversion, O-product yield, primary selectivity, and objective-specific finite-stage requirements.
+- **Nonlinear xylose dehydration:** optimized PFR/CSTR furfural yield, Φ, Ψ, reaction-wise contributions, exact integer stage counts, and kinetic sensitivity.
 - **Configuration-boundary analysis:** exact yield-retention margins and roots in feed concentration or kinetic-parameter space.
 - **Stage-count calculations:** exact integer requirements, asymptotic estimates, and bounded searches for nonmonotone performance errors.
 
@@ -80,6 +83,7 @@ python examples/demo.py
 python examples/xylose_benchmarks.py
 python examples/xylose_phi_sweep.py
 python examples/second_order_boundaries.py --plot
+python examples/preprint_v3.py
 ```
 
 - [KINETIC_MODEL.md](KINETIC_MODEL.md): network definitions, parameter origin, and calculations.
