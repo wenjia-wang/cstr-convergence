@@ -7,7 +7,7 @@ from .core import (
     series_asymptotic_error, series_asymptotic_sign,
     power_law_asymptotic_coefficient, first_order_asymptotic_diagnostic,
 )
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 from .xylose import XyloseModel
 from .consecutive import optimized_series, optimized_phi_series, optimized_minimum_stages
@@ -16,3 +16,7 @@ from .benchmarks import xylose_benchmark, REFERENCE_CONCENTRATIONS
 
 from .higher_order import (StagingCoefficients, optimized_staging_coefficients, second_order_stage_estimate)
 from .boundaries import retention_margin, find_concentration_boundary, find_parameter_boundary
+
+from .consecutive import optimized_psi_series
+from .reaction_terms import ReactionContributions, reaction_contributions
+from .williamson import williamson_metrics, williamson_phi, williamson_stage_requirement
