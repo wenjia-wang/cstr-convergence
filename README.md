@@ -54,6 +54,10 @@ python examples/decision_sensitivity.py
 python examples/stage_uncertainty.py
 ```
 
+## Preprint V3 benchmarks (v0.6.0)
+
+Run `python examples/preprint_v3.py` to reproduce the analytical consecutive and benzyl-alcohol benchmarks, the reduced Williamson objective-specific staging comparison, and the nonlinear xylose reaction-wise coefficients. `reaction_contributions` splits the leading objective correction into four reaction Jacobian contributions and separates the bimolecular contribution before and after its PFR rate maximum. The contributions are propagated to the optimized PFR outlet. The reduced Williamson model compares objectives at fixed Da, not independently optimized residence times. The exact finite-stage calculation remains the design criterion.
+
 ## Installation
 
 Python 3.10+ is required.
