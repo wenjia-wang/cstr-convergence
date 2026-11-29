@@ -1,0 +1,7 @@
+v0.6.0 CI compatibility correction
+Base: merge commit 57d2c3b54e4a0a0cfedaf637e5b3513c2ba92012.
+Copy the src/ and tests/ folders into the local repository root and overwrite the two matching files. Do not delete other files.
+Restores legacy v14_benchmark and V14_CONCENTRATIONS exports and compares the runtime version to installed distribution metadata. No numerical methods or tolerances are changed.
+Run python -m pip install -e ".[dev]" then python -m pytest -q.
+Local verification: reconstructed 75-test suite, 75 passed in 24.64 s under Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0 and pytest 9.0.2. Remote CI must be rerun after pushing.
+GitHub Desktop summary: Fix v0.6.0 legacy API and version regression

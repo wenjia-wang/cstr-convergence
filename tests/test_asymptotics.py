@@ -1,4 +1,5 @@
 import numpy as np
+from importlib.metadata import version
 from cstr_convergence import (
     series_pfr, series_cstr, series_cstr_exact, series_asymptotic_error,
     series_asymptotic_sign, logarithmic_mean, power_law_asymptotic_coefficient,
@@ -7,7 +8,7 @@ from cstr_convergence import (
 )
 
 def test_version():
-    assert __version__ == '0.5.0'
+    assert __version__ == version('cstr-convergence')
 
 def test_closed_form_matches_independent_recursion():
     for a,b in [(0.5,3),(2,1),(6,0.4),(800,1),(1,800),(2,2),(0,2),(2,0)]:
