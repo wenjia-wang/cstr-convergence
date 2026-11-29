@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+- Align computational benchmarks with Preprint V3 and its supporting information.
+- Add reaction-wise Phi contributions and pre/post-peak bimolecular loss decomposition.
+- Add reduced Williamson common-factor selectivity, conversion and yield benchmarks.
+- Evaluate the exact optimized consecutive network and analytical Psi.
+- Add supporting-table regression tests and a reproducible example.
+
 ## 0.5.0
 - Calculate first- and second-order optimized finite-stage coefficients directly from kinetic equations.
 - Include residence-time optimization in the second-order performance correction.
