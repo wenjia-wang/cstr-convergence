@@ -16,6 +16,21 @@ class XyloseModel:
     gamma_per_molar: float = 210.419
     k_x_per_second: float = 0.000259336
 
+    @classmethod
+    def from_arrhenius(cls, temperature_k, hydronium_molar):
+        """Krzelj effective coefficients from Preprint V3 SI S7, Table S8."""
+        if not np.isfinite([temperature_k,hydronium_molar]).all() or temperature_k<=0 or hydronium_molar<=0:
+            raise ValueError("Positive finite temperature and hydronium required")
+        ln_a=np.array([28.47,31.17,26.08,8.57,-2.72,36.07,2.75,35.12,30.16])
+        ea=np.array([128.7,133.8,125.4,62.,29.7,140.4,31.6,130.2,122.9])*1000
+        v=np.exp(ln_a-ea/(8.31446261815324*temperature_k))
+        h=hydronium_molar
+        kx=v[0]*h*h+v[1]*h
+        kf=v[2]*h*h+v[3]*h+v[4]
+        ki=v[5]*h+v[6]
+        kfi=v[7]*h+v[8]
+        return cls(alpha=ki/kx,beta=kf/kx,gamma_per_molar=kfi/kx,k_x_per_second=kx)
+
     def rates(self, y, concentration):
         x,i,f = y
         g = self.gamma_per_molar*concentration
