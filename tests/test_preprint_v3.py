@@ -62,3 +62,13 @@ def test_si_benzyl(k1,k2,counts):
     for p,n in zip((.90,.95,.99),counts):
         assert optimized_minimum_stages(k1,k2,p)==n
         assert ceil((phi+sqrt(phi*phi+4*(1-p)*psi))/(2*(1-p)))==n
+
+def test_si_arrhenius_transcription():
+    m=XyloseModel.from_arrhenius(433.15,.10)
+    assert m.k_x_per_second==pytest.approx(2.5934e-4,rel=3e-5)
+    assert m.alpha*m.k_x_per_second==pytest.approx(7.8410e-3,rel=3e-5)
+    assert m.beta*m.k_x_per_second==pytest.approx(3.6459e-5,rel=3e-5)
+    assert m.gamma_per_molar*m.k_x_per_second==pytest.approx(5.4569e-2,rel=3e-5)
+    assert m.alpha==pytest.approx(30.2348,rel=3e-5)
+    assert m.beta==pytest.approx(.14059,rel=3e-5)
+    assert m.gamma_per_molar==pytest.approx(210.42,rel=3e-5)
