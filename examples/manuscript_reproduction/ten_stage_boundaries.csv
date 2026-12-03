@@ -1,0 +1,8 @@
+quantity,value
+lower_C_M,0.07264791950445787
+upper_C_M,0.3082568016123817
+gamma_multiplier_at_boundary,0.9447063654675193
+decrease_pct,5.52936345324807
+retention_at_multiplier_0.945,0.9499982900418208
+C_at_minimum_retention,0.16329776818022695
+minimum_retention,0.9473248094434894
