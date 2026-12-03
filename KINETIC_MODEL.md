@@ -20,7 +20,7 @@ At the PFR optimum, the objective-normalized leading coefficient is `Phi = lim_(
 | 0.176 | 0.5967 |
 | 0.340 | 0.5554 |
 
-The numerical coefficients are derived from the kinetic study associated with: W. Wang, [*Kinetic Criteria for Finite CSTR Staging toward Plug-Flow Performance*](https://doi.org/10.26434/chemrxiv.15007934/v1), ChemRxiv (2026), with the underlying xylose kinetics attributed to Krzelj et al., *Industrial & Engineering Chemistry Research* (2020), DOI: [10.1021/acs.iecr.0c01197](https://doi.org/10.1021/acs.iecr.0c01197). The program uses the reported effective rate coefficients; it does not refit the kinetic constants.
+The numerical coefficients are derived from the kinetic study associated with: W. Wang, [*Kinetic Criteria for Finite CSTR Staging toward Plug-Flow Performance*](https://doi.org/10.26434/chemrxiv.15007934/v1), ChemRxiv (2026), original preprint, version 1, with the underlying xylose kinetics attributed to Krzelj et al., *Industrial & Engineering Chemistry Research* (2020), DOI: [10.1021/acs.iecr.0c01197](https://doi.org/10.1021/acs.iecr.0c01197). The program uses the reported effective rate coefficients; it does not refit the kinetic constants.
 
 ## Run
 

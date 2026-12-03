@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this software when using the reactor staging code; its reference article is listed below."
+message: "Please cite this software and the manuscript-specified repository commit when using the reactor staging code. The original version 1 preprint is listed below."
 title: "CSTR Convergence: Kinetic Criteria for Reactor Staging"
 authors:
   - family-names: Wang

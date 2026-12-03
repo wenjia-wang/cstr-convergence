@@ -6,6 +6,10 @@
 
 The toolkit supports exact finite-stage calculations, objective-specific first- and second-order coefficients **Φ** and **Ψ**, and numerical identification of concentration and kinetic-parameter boundaries at which the required reactor configuration changes.
 
+## Reproduce the manuscript
+
+The complete manuscript calculations and all ten figures are available in [examples/manuscript_reproduction/](examples/manuscript_reproduction/README.md). This directory contains the parameter scan (SI Table S14), direct finite-stage verification (Table S16), ten-stage configuration boundaries and minimum retention, reference CSVs, and figure-generation code. Follow its README to regenerate the outputs. Use the commit specified in the manuscript to reproduce the published results.
+
 ## Results: nonlinear xylose reaction network
 
 ![Optimized finite-stage coefficient versus inlet xylose concentration](results/xylose_phi.png)
@@ -52,9 +56,9 @@ python examples/decision_sensitivity.py
 python examples/stage_uncertainty.py
 ```
 
-## Preprint V3 benchmarks (v0.6.0)
+## Core kinetic benchmarks (v0.6.0)
 
-Run `python examples/preprint_v3.py` to reproduce the consecutive and benzyl-alcohol benchmarks, the reduced Williamson objective-specific staging comparison, and the nonlinear xylose reaction-wise coefficients. `reaction_contributions` splits the leading objective correction into four reaction Jacobian contributions and separates the bimolecular contribution before and after its PFR rate maximum. The contributions are propagated to the optimized PFR outlet. The reduced Williamson model compares objectives at fixed Da, rather than independently optimized residence times. `XyloseModel.from_arrhenius(433.15, 0.10)` recalculates the effective rate constants from SI Table S8. The exact finite-stage calculation remains the design criterion.
+Run `python examples/preprint_v3.py` to reproduce the consecutive and benzyl-alcohol benchmarks, the reduced Williamson objective-specific staging comparison, and the nonlinear xylose reaction-wise coefficients. `reaction_contributions` splits the leading objective correction into four reaction Jacobian contributions and separates the bimolecular contribution before and after its PFR rate maximum. The contributions are propagated to the optimized PFR outlet. The reduced Williamson model compares objectives at fixed Da, rather than independently optimized residence times. `XyloseModel.from_arrhenius(433.15, 0.10)` recalculates the effective rate constants (SI Table S10) from the Arrhenius parameters in SI Table S9. The exact finite-stage calculation remains the design criterion.
 
 ## Installation
 
@@ -86,6 +90,7 @@ python examples/second_order_boundaries.py --plot
 python examples/preprint_v3.py
 ```
 
+- [Complete manuscript reproduction](examples/manuscript_reproduction/README.md): figures, parameter scans, and reference outputs.
 - [KINETIC_MODEL.md](KINETIC_MODEL.md): network definitions, parameter origin, and calculations.
 - [NUMERICAL_VERIFICATION.md](NUMERICAL_VERIFICATION.md): coefficient and boundary regression targets.
 - [CHANGELOG.md](CHANGELOG.md): release history.
@@ -103,4 +108,4 @@ Composition-dependent kinetic inference, nonisothermal thermal histories, experi
 
 ## Research citation
 
-W. Wang, [*Kinetic Criteria for Finite CSTR Staging toward Plug-Flow Performance*](https://doi.org/10.26434/chemrxiv.15007934/v1), ChemRxiv (2026). The research reference documents the kinetic criteria; this repository provides an independent, executable software implementation and examples.
+W. Wang, [*Kinetic Criteria for Finite CSTR Staging toward Plug-Flow Performance*](https://doi.org/10.26434/chemrxiv.15007934/v1), ChemRxiv (2026), original preprint, version 1. For the revised manuscript, use its specified repository commit; this repository provides an independent, executable software implementation and examples.

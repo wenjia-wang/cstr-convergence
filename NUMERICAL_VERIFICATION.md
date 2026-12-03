@@ -18,17 +18,21 @@ For independently optimized PFR and equal-volume CSTR cascades,
 
 At 95% retention, the exact 10-stage concentration roots are **0.07264792** and **0.30825680 mol/L**. At 0.0769 mol/L, the I+F cross-degradation multiplier for zero margin is **0.94470637**. Integer designs are selected using exact finite-CSTR optimization.
 
-## Preprint V3 regression targets (v0.6.0)
+## Core regression targets (v0.6.0)
 
-`tests/test_preprint_v3.py` checks SI Tables S1–S4, S7–S9, S11–S12 and S14. The decomposition uses separate reaction Jacobians applied to the full kinetic vector and propagates perturbations to the outlet. The pre/post split refers to the maximum of the bimolecular rate.
+`tests/test_preprint_v3.py` checks SI Tables S1–S4, S7–S10, and S12–S13 in the revised manuscript. The decomposition uses separate reaction Jacobians applied to the full kinetic vector and propagates perturbations to the outlet. The pre/post split refers to the maximum of the bimolecular rate.
 
 | C (M) | Phi1 | Phi2 | Phi3 | Phi4 | Phi4 pre | Phi4 post |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.033 | 0.2095 | 0.1719 | 0.1021 | 0.0054 | 0.0901 | -0.0847 |
-| 0.176 | 0.1433 | 0.4733 | 0.0561 | -0.0760 | 0.1874 | -0.2634 |
+| 0.176 | 0.1433 | 0.4732 | 0.0561 | -0.0759 | 0.1874 | -0.2633 |
 | 0.340 | 0.1060 | 0.5895 | 0.0352 | -0.1752 | 0.1821 | -0.3574 |
 
 For Williamson at Da=5, primary selectivity has Phi=0; conversion and O-yield have Phi=ln(6)/6 and exact N90/N95/N99 of 3/6/30.
+
+## Complete manuscript verification
+
+See [examples/manuscript_reproduction/](examples/manuscript_reproduction/README.md) for the parameter scan (Table S14), direct finite-stage estimates (Table S16), exact ten-stage boundaries and minimum retention, and all figures.
 
 ## Run verification
 
